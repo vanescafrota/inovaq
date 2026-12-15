@@ -100,6 +100,16 @@ th{font-weight:600}
 .partners div{border:1px dashed var(--line);border-radius:10px;padding:18px;min-height:92px}
 .partners b{display:block;font-family:Archivo,sans-serif}
 .partners span{font-size:14px;color:var(--mute)}
+/* documentos */
+.docs{display:grid;gap:10px;margin-top:28px;padding:0;list-style:none}
+.docs a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;min-height:56px}
+.docs a:hover,.docs a:focus-visible{border-color:var(--acc);outline:none}
+.docs .ft{flex:none;width:48px;height:48px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 13px Archivo,sans-serif}
+.docs .ft.pdf{background:#c8312b}.docs .ft.xls{background:#1d6f42}
+.docs b{display:block;line-height:1.3}
+.docs span{font-size:14px;color:var(--mute)}
+.docs .dl{margin-left:auto;flex:none;font-weight:600;color:var(--acc)}
+.empty{margin-top:28px;border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--mute)}
 /* solicitar */
 .req{background:var(--deep);color:#fff}
 .req .lead{color:#d6e8e0}
@@ -118,7 +128,7 @@ footer b{color:#fff}
 <header><div class="wrap">
 <a class="logo" href="#inicio">INOVA<span>Q</span></a>
 <nav aria-label="Seções">
-<a href="#servicos">Serviços</a><a href="#metodologias">Metodologias</a><a href="#prestacao">Como solicitar</a><a href="#equipe">Equipe</a><a href="#projetos">Projetos</a><a href="#parceiros">Parceiros</a><a class="cta" href="#solicitar">Pedir orçamento</a>
+<a href="#servicos">Serviços</a><a href="#metodologias">Metodologias</a><a href="#prestacao">Como solicitar</a><a href="#equipe">Equipe</a><a href="#projetos">Projetos</a><a href="#parceiros">Parceiros</a><a href="#documentos">Documentos</a><a class="cta" href="#solicitar">Pedir orçamento</a>
 </nav></div></header>
 
 <section class="hero" id="inicio"><div class="wrap">
@@ -265,6 +275,12 @@ footer b{color:#fff}
 <div class="partners" id="lista-parceiros"></div>
 </div></section>
 
+<section id="documentos" class="alt"><div class="wrap">
+<h2>Documentos</h2>
+<p class="lead">Modelos, fichas, termos e materiais do INOVAQ para baixar.</p>
+<ul class="docs" id="lista-documentos"></ul>
+</div></section>
+
 <section id="solicitar" class="req"><div class="wrap">
 <h2>Solicite um orçamento</h2>
 <div class="two">
@@ -330,6 +346,14 @@ const parceiros=[
 {n:"SEBRAE-CE",d:"Oficinas para produtores (parceria prevista)"},
 {n:"Associações de produtores",d:"Divulgação e oficinas (parceria prevista)"}
 ];
+/* Documentos para download.
+   1) Envie o arquivo para a pasta "documentos" do repositório no GitHub.
+   2) Acrescente uma linha abaixo, no mesmo formato do exemplo:
+   {t:"Título que aparece no site", d:"Descrição curta", arq:"documentos/nome-do-arquivo.pdf"},
+   Aceita PDF (.pdf) e planilhas Excel (.xlsx ou .xls); o site mostra o rótulo PDF ou Excel automaticamente.
+   O nome em arq: deve ser igual ao nome do arquivo enviado (sem acentos nem espaços é mais seguro). */
+const documentos=[
+];
 /* ===== fim da área de edição ===== */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -351,6 +375,9 @@ $("etapas").innerHTML=etapas.map((e,i)=>`<tr><td><b>${i+1}. ${esc(e[0])}</b></td
 $("amostras").innerHTML=amostras.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join("");
 $("lista-equipe").innerHTML=equipe.map(p=>`<div class="person"><div class="av" aria-hidden="true">${esc(ini(p.n))}</div><div><b>${esc(p.n)}</b><span>${esc(p.f)}</span></div></div>`).join("");
 $("lista-projetos").innerHTML=projetos.map(p=>`<div class="card"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div>`).join("");
+const ld=$("lista-documentos");
+if(documentos.length){ld.innerHTML=documentos.map(d=>{const ext=(d.arq.split(".").pop()||"").toLowerCase();const tp=ext==="pdf"?["PDF","pdf"]:["xlsx","xls","csv"].includes(ext)?["Excel","xls"]:[ext.toUpperCase().slice(0,5),""];return `<li><a href="${esc(encodeURI(d.arq))}" target="_blank" rel="noopener"><span class="ft ${tp[1]}">${esc(tp[0])}</span><span><b>${esc(d.t)}</b><span>${esc(d.d||"")}</span></span><span class="dl">Baixar</span></a></li>`}).join("")}
+else{ld.outerHTML='<p class="empty">Nenhum documento publicado ainda. Em breve, modelos de ficha de solicitação, orientações para envio de amostras e outros materiais.</p>'}
 $("lista-parceiros").innerHTML=parceiros.map(p=>`<div><b>${esc(p.n)}</b><span>${esc(p.d)}</span></div>`).join("");
 }
 </script>
